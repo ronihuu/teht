@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-sm navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/"> Ilmoittautuminen </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#collapsibleNavbar"
+      aria-controls="collapsibleNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/reglist"> Ilmoittautuneet </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/regform"> Lisää ilmoittautuminen </a>
+        </li>
+
+        <!-- Näytetään kirjautumislinkki vain, jos käyttäjä ei ole kirjautunut sisään -->
+        <!-- Näytetään uloskirjautumislinkki vain, jos käyttäjä on kirjautunut sisään -->
+        @if (!authService.isLoggedIn()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/loginform"> Kirjaudu sisään </a>
+          </li>
+        } @else if (authService.isLoggedIn()) {
+          <li class="nav-item">
+            <a class="nav-link" (click)="logOut()"> Kirjaudu ulos </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

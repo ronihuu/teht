@@ -1,0 +1,47 @@
+<div class="container">
+  <!-- Ilmoittautumislomake -->
+  <!--Lomake, jossa on kentät nimeä, sähköpostia, ruokavaliota ja saunailtaa varten validoinneilla-->
+  <h2>Ilmoittautumislomake</h2>
+  <form #f="ngForm" (ngSubmit)="onSubmit(f.value); navigateToRegList()">
+    <label>Nimi:</label>
+    <input class="form-group mb-2" type="text" name="name" ngModel required #name="ngModel" />
+    <br />
+    <br />
+    <br />
+    @if (name.invalid && name.touched) {
+      <span class="text-danger">Nimi on pakollinen</span>
+    }
+    <label>Email:</label>
+    <input
+      class="form-group mb-2"
+      type="email"
+      name="email"
+      ngModel
+      email
+      required
+      #email="ngModel"
+    />
+    <br />
+    @if (email.invalid && email.touched) {
+      <span class="text-danger">Sähköposti on pakollinen ja sen tulee olla oikeassa muodossa</span>
+    }
+    <br />
+    <label>Ruokavalinta:</label>
+    <br />
+    <select class="form-group mb-2" name="food" ngModel required #food="ngModel">
+      <option value="">Valitse ruokavalinta</option>
+      <br />
+      <option>Kala</option>
+      <option>Liha</option>
+      <option>Kasvis</option>
+    </select>
+    @if (food.invalid && food.touched) {
+      <span class="text-danger">Ruokavalinta on pakollinen</span>
+    }
+    <br />
+    <label class="form-label mb-2">
+      <input type="checkbox" name="sauna" ngModel #sauna="ngModel" /> Osallistun saunailtaan
+    </label>
+    <button class="btn btn-light" type="submit" [disabled]="!f.valid">Lähetä</button>
+  </form>
+</div>
