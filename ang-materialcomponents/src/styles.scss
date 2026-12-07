@@ -1,0 +1,13 @@
+@use './material-theme';
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 400px auto;
+  padding: 0px;
+}
+
+.grid-item {
+  padding: 10px;
+  font-size: 12px;
+  text-align: center;
+}
