@@ -1,0 +1,12 @@
+<h2>Angular WebSocketChart</h2>
+<p>
+  Tämä on yksinkertainen WebSocket-viivadiagrammi, joka näyttää reaaliaikaisia
+  tietoja. Tehty chart.js avulla.
+</p>
+<h3>{{ realtimedata }}</h3>
+<!-- async -pipe mahdollistaa observablen esittämisen 
+        templaatissa. async hoitaa siis subscriben homman-->
+
+<div style="width: 100%">
+  <canvas id="chartId"></canvas>
+</div>
